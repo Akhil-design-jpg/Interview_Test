@@ -1,0 +1,83 @@
+.swiper {
+    height: 600px;
+    cursor: grab;
+ 
+}
+
+.swiper:active{
+  cursor: grabbing;
+ 
+}
+
+
+.curved-slider {
+  perspective: 1400px;     /* how strong the curve looks */
+  padding-bottom: 60px;    /* space for curve */
+}
+
+.curved-slider .swiper-wrapper {
+  transform: rotateX(16deg); /* curve angle */
+  transform-origin: center top;
+}
+
+
+.custom-cursor {
+  position: fixed;
+  width: 140px;          /* size of circle */
+  height:140px;
+  border: 2px solid black;   /* circle border */
+  border-radius: 50%;
+  pointer-events: none;      /* mouse still works */
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 9999;
+  background: transparent;   /* transparent center */
+}
+
+.custom-cursor.active {
+  opacity: 1;
+}
+
+
+.swiper-button-next,
+.swiper-button-prev{
+    top: auto !important;
+    bottom: 0 !important;
+    color: black;
+    background: #eac4d5;  
+    border: 2px solid black;
+    border-radius: 50%;
+    padding: 8px 12px;
+    position: absolute !important;
+    z-index: 20;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover{
+  background-color: white;
+}
+
+
+
+
+
+/* To not get images selected at the press of next and prev buttons */
+.swiper-slide {
+  user-select: none;
+  width: 430px;
+}
+
+
+/* Next and Prev buttons positioning */
+.swiper-button-prev{
+    transform: translateX(1450%);
+  width: 18px;
+  height: 35px;
+}
+  
+.swiper-button-next{
+    transform: translateX(-1500%);
+    width: 18px;
+    height: 35px;
+}
